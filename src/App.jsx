@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import Navbar from "./Navbar.jsx";
+import Task from "./Task.jsx";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -19,9 +21,21 @@ export default function App() {
     setTaskInput("");
   }
 
+  function handleComplete(id) {
+    setTasks(
+      tasks.map((task) => {
+        if (id === task.id) {
+          return { ...task, completed: task.completed ? false : true };
+        } else {
+          return task;
+        }
+      }),
+    );
+  }
+
   return (
     <>
-      <h1>My Task Manager</h1>
+      <Navbar />
       <p>Total tasks: {tasks.length}</p>
 
       <h2>Todo List</h2>
@@ -37,7 +51,12 @@ export default function App() {
 
       <ul>
         {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <Task
+            key={task.id}
+            title={task.title}
+            completed={task.completed}
+            handleComplete={() => handleComplete(task.id)}
+          />
         ))}
       </ul>
     </>
