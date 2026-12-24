@@ -5,6 +5,7 @@ import Task from "./Task.jsx";
 export default function App() {
   const [tasks, setTasks] = useState([]);
   const [taskInput, setTaskInput] = useState("");
+  const [filter, setFilter] = useState("All");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -33,6 +34,17 @@ export default function App() {
     );
   }
 
+  function handleDelete(id) {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
+  const filteredTasks = tasks.filter(
+    (task) =>
+      filter === "All" ||
+      (filter === "Completed" && task.completed === true) ||
+      (filter === "Pending" && task.completed === false),
+  );
+
   return (
     <>
       <Navbar />
@@ -49,13 +61,18 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
 
+      <button onClick={() => setFilter("All")}>All</button>
+      <button onClick={() => setFilter("Completed")}>Completed</button>
+      <button onClick={() => setFilter("Pending")}>Pending</button>
+
       <ul>
-        {tasks.map((task) => (
+        {filteredTasks.map((task) => (
           <Task
             key={task.id}
             title={task.title}
             completed={task.completed}
             handleComplete={() => handleComplete(task.id)}
+            handleDelete={() => handleDelete(task.id)}
           />
         ))}
       </ul>
