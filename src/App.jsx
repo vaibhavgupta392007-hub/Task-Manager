@@ -1,11 +1,25 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import FilterButtons from "./FilterButtons.jsx";
 import Navbar from "./Navbar.jsx";
 import Task from "./Task.jsx";
+import "./App.css";
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("tasks") || "[]");
+    } catch (error) {
+      console.error("Failed to load tasks:", error);
+      return [];
+    }
+  });
   const [taskInput, setTaskInput] = useState("");
   const [filter, setFilter] = useState("All");
+
+  useEffect(
+    () => localStorage.setItem("tasks", JSON.stringify(tasks)),
+    [tasks],
+  );
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -46,12 +60,13 @@ export default function App() {
   );
 
   return (
-    <>
+    <div className="app-container">
       <Navbar />
-      <p>Total tasks: {tasks.length}</p>
+      <p className="task-count">Total tasks: {tasks.length}</p>
 
       <h2>Todo List</h2>
-      <form onSubmit={handleSubmit}>
+
+      <form onSubmit={handleSubmit} className="task-form">
         <input
           type="text"
           placeholder="Enter todo"
@@ -61,11 +76,9 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
 
-      <button onClick={() => setFilter("All")}>All</button>
-      <button onClick={() => setFilter("Completed")}>Completed</button>
-      <button onClick={() => setFilter("Pending")}>Pending</button>
+      <FilterButtons setFilter={setFilter} />
 
-      <ul>
+      <ul className="task-list">
         {filteredTasks.map((task) => (
           <Task
             key={task.id}
@@ -76,6 +89,6 @@ export default function App() {
           />
         ))}
       </ul>
-    </>
+    </div>
   );
 }
