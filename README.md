@@ -90,3 +90,7 @@ While building this project, I practised:
 ## Author
 
 Created as part of my React learning journey.
+
+## Screenshots
+
+![Task Manager](./Screenshots/task-manager.png)
